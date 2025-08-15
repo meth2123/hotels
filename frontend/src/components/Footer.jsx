@@ -88,12 +88,12 @@ const Footer = () => {
             <h4 className="text-lg font-bold mb-6 text-amber-100">Liens Rapides</h4>
             <ul className="space-y-3">
               {[
-                { name: 'Accueil', href: '#accueil' },
-                { name: 'Portfolio', href: '#portfolio' },
-                { name: 'Notre Équipe', href: '#equipe' },
-                { name: 'Témoignages', href: '#temoignages' },
-                { name: 'Blog & Actualités', href: '#blog' },
-                { name: 'Carrières', href: '#carrieres' }
+                { name: 'Accueil', href: '/' },
+                { name: 'Portfolio', href: '/portfolio' },
+                { name: 'Notre Équipe', href: '/about' },
+                { name: 'Témoignages', href: '/testimonials' },
+                { name: 'À Propos', href: '/about' },
+                { name: 'Nos Services', href: '/services' }
               ].map((link, index) => (
                 <li key={index}>
                   <a 
