@@ -72,7 +72,7 @@ const Footer = () => {
               ].map((service, index) => (
                 <li key={index}>
                   <a 
-                    href="#services" 
+                    href="/services" 
                     className="text-amber-200 hover:text-white transition-colors duration-300 text-sm flex items-center group"
                   >
                     <ExternalLink className="w-3 h-3 mr-2 opacity-0 group-hover:opacity-100 transition-opacity" />
