@@ -80,6 +80,11 @@ function App() {
             {/* Auth Routes */}
             <Route path="/login" element={<Login />} />
 
+            {/* Legal Routes */}
+            <Route path="/mentions-legales" element={<LegalTerms />} />
+            <Route path="/confidentialite" element={<Privacy />} />
+            <Route path="/cgv" element={<TermsOfService />} />
+
             {/* Admin Routes */}
             <Route path="/admin" element={
               <ProtectedRoute requireAdmin={true}>
