@@ -78,6 +78,16 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+@app.on_event("startup")
+async def startup_event():
+    """Initialize database on startup"""
+    try:
+        await create_indexes()
+        await init_admin_user()
+        logger.info("Application startup completed successfully")
+    except Exception as e:
+        logger.error(f"Error during startup: {e}")
+
 @app.on_event("shutdown")
 async def shutdown_db_client():
     client.close()
