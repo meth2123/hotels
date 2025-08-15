@@ -248,12 +248,14 @@ const Portfolio = () => {
             avec un site web qui génère des réservations directes.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button 
-              size="lg" 
-              className="bg-amber-800 hover:bg-amber-900 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105"
-            >
-              Demander un Devis
-            </Button>
+            <Link to="/contact">
+              <Button 
+                size="lg" 
+                className="bg-amber-800 hover:bg-amber-900 text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105"
+              >
+                Demander un Devis
+              </Button>
+            </Link>
             <Button 
               variant="outline" 
               size="lg" 
