@@ -1,12 +1,20 @@
 import React, { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, Mail, Globe } from 'lucide-react';
 import { Button } from './ui/button';
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
+  };
+
+  const isActive = (path) => {
+    if (path === '/' && location.pathname === '/') return true;
+    if (path !== '/' && location.pathname.startsWith(path)) return true;
+    return false;
   };
 
   return (
@@ -39,7 +47,7 @@ const Header = () => {
 
         {/* Main navigation */}
         <div className="flex justify-between items-center">
-          <div className="flex items-center space-x-3">
+          <Link to="/" className="flex items-center space-x-3">
             <div className="w-12 h-12 bg-amber-800 rounded-full flex items-center justify-center text-white font-bold text-xl">
               CM
             </div>
@@ -47,31 +55,63 @@ const Header = () => {
               <h1 className="text-2xl font-bold text-amber-900">CM Web Designer</h1>
               <p className="text-sm text-amber-700">Créateurs de Sites Web Hôteliers</p>
             </div>
-          </div>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center space-x-8">
-            <a href="#accueil" className="text-amber-800 hover:text-amber-900 font-medium transition-colors duration-300">
+            <Link 
+              to="/" 
+              className={`font-medium transition-colors duration-300 ${
+                isActive('/') ? 'text-amber-900 font-bold' : 'text-amber-800 hover:text-amber-900'
+              }`}
+            >
               Accueil
-            </a>
-            <a href="#services" className="text-amber-800 hover:text-amber-900 font-medium transition-colors duration-300">
+            </Link>
+            <Link 
+              to="/about" 
+              className={`font-medium transition-colors duration-300 ${
+                isActive('/about') ? 'text-amber-900 font-bold' : 'text-amber-800 hover:text-amber-900'
+              }`}
+            >
+              À Propos
+            </Link>
+            <Link 
+              to="/services" 
+              className={`font-medium transition-colors duration-300 ${
+                isActive('/services') ? 'text-amber-900 font-bold' : 'text-amber-800 hover:text-amber-900'  
+              }`}
+            >
               Services
-            </a>
-            <a href="#portfolio" className="text-amber-800 hover:text-amber-900 font-medium transition-colors duration-300">
+            </Link>
+            <Link 
+              to="/portfolio" 
+              className={`font-medium transition-colors duration-300 ${
+                isActive('/portfolio') ? 'text-amber-900 font-bold' : 'text-amber-800 hover:text-amber-900'
+              }`}
+            >
               Portfolio
-            </a>
-            <a href="#equipe" className="text-amber-800 hover:text-amber-900 font-medium transition-colors duration-300">
-              Équipe
-            </a>
-            <a href="#temoignages" className="text-amber-800 hover:text-amber-900 font-medium transition-colors duration-300">
+            </Link>
+            <Link 
+              to="/testimonials" 
+              className={`font-medium transition-colors duration-300 ${
+                isActive('/testimonials') ? 'text-amber-900 font-bold' : 'text-amber-800 hover:text-amber-900'
+              }`}
+            >
               Témoignages
-            </a>
-            <a href="#contact" className="text-amber-800 hover:text-amber-900 font-medium transition-colors duration-300">
+            </Link>
+            <Link 
+              to="/contact" 
+              className={`font-medium transition-colors duration-300 ${
+                isActive('/contact') ? 'text-amber-900 font-bold' : 'text-amber-800 hover:text-amber-900'
+              }`}
+            >
               Contact
-            </a>
-            <Button className="bg-amber-800 hover:bg-amber-900 text-white px-6 py-2 rounded-full transition-all duration-300 transform hover:scale-105">
-              Devis Gratuit
-            </Button>
+            </Link>
+            <Link to="/contact">
+              <Button className="bg-amber-800 hover:bg-amber-900 text-white px-6 py-2 rounded-full transition-all duration-300 transform hover:scale-105">
+                Devis Gratuit
+              </Button>
+            </Link>
           </nav>
 
           {/* Mobile menu button */}
@@ -87,27 +127,65 @@ const Header = () => {
         {isMenuOpen && (
           <nav className="lg:hidden mt-4 pb-4 border-t border-amber-300 pt-4">
             <div className="flex flex-col space-y-4">
-              <a href="#accueil" className="text-amber-800 hover:text-amber-900 font-medium transition-colors duration-300">
+              <Link 
+                to="/" 
+                onClick={() => setIsMenuOpen(false)}
+                className={`font-medium transition-colors duration-300 ${
+                  isActive('/') ? 'text-amber-900 font-bold' : 'text-amber-800 hover:text-amber-900'
+                }`}
+              >
                 Accueil
-              </a>
-              <a href="#services" className="text-amber-800 hover:text-amber-900 font-medium transition-colors duration-300">
+              </Link>
+              <Link 
+                to="/about" 
+                onClick={() => setIsMenuOpen(false)}
+                className={`font-medium transition-colors duration-300 ${
+                  isActive('/about') ? 'text-amber-900 font-bold' : 'text-amber-800 hover:text-amber-900'
+                }`}
+              >
+                À Propos
+              </Link>
+              <Link 
+                to="/services" 
+                onClick={() => setIsMenuOpen(false)}
+                className={`font-medium transition-colors duration-300 ${
+                  isActive('/services') ? 'text-amber-900 font-bold' : 'text-amber-800 hover:text-amber-900'
+                }`}
+              >
                 Services
-              </a>
-              <a href="#portfolio" className="text-amber-800 hover:text-amber-900 font-medium transition-colors duration-300">
+              </Link>
+              <Link 
+                to="/portfolio" 
+                onClick={() => setIsMenuOpen(false)}
+                className={`font-medium transition-colors duration-300 ${
+                  isActive('/portfolio') ? 'text-amber-900 font-bold' : 'text-amber-800 hover:text-amber-900'
+                }`}
+              >
                 Portfolio
-              </a>
-              <a href="#equipe" className="text-amber-800 hover:text-amber-900 font-medium transition-colors duration-300">
-                Équipe
-              </a>
-              <a href="#temoignages" className="text-amber-800 hover:text-amber-900 font-medium transition-colors duration-300">
+              </Link>
+              <Link 
+                to="/testimonials" 
+                onClick={() => setIsMenuOpen(false)}
+                className={`font-medium transition-colors duration-300 ${
+                  isActive('/testimonials') ? 'text-amber-900 font-bold' : 'text-amber-800 hover:text-amber-900'
+                }`}
+              >
                 Témoignages
-              </a>
-              <a href="#contact" className="text-amber-800 hover:text-amber-900 font-medium transition-colors duration-300">
+              </Link>
+              <Link 
+                to="/contact" 
+                onClick={() => setIsMenuOpen(false)}
+                className={`font-medium transition-colors duration-300 ${
+                  isActive('/contact') ? 'text-amber-900 font-bold' : 'text-amber-800 hover:text-amber-900'
+                }`}
+              >
                 Contact
-              </a>
-              <Button className="bg-amber-800 hover:bg-amber-900 text-white px-6 py-2 rounded-full transition-all duration-300 w-fit">
-                Devis Gratuit
-              </Button>
+              </Link>
+              <Link to="/contact" onClick={() => setIsMenuOpen(false)}>
+                <Button className="bg-amber-800 hover:bg-amber-900 text-white px-6 py-2 rounded-full transition-all duration-300 w-fit">
+                  Devis Gratuit
+                </Button>
+              </Link>
             </div>
           </nav>
         )}
