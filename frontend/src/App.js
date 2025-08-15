@@ -17,6 +17,9 @@ import Portfolio from './pages/Portfolio';
 import Testimonials from './pages/Testimonials';
 import Contact from './pages/Contact';
 import Login from './pages/Login';
+import LegalTerms from './pages/LegalTerms';
+import Privacy from './pages/Privacy';
+import TermsOfService from './pages/TermsOfService';
 
 // Admin Components
 import AdminLayout from './components/admin/AdminLayout';
