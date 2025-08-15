@@ -223,6 +223,43 @@ const Header = () => {
                   Devis Gratuit
                 </Button>
               </Link>
+              
+              {/* Mobile Authentication Buttons */}
+              {isAuthenticated ? (
+                <div className="flex flex-col space-y-4 pt-4 border-t border-amber-300">
+                  <Link 
+                    to="/admin"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="flex items-center space-x-2 text-amber-800 hover:text-amber-900 transition-colors duration-300"
+                  >
+                    <User className="w-4 h-4" />
+                    <span>{user?.username || 'Admin'}</span>
+                  </Link>
+                  <Button 
+                    onClick={() => {
+                      handleLogout();
+                      setIsMenuOpen(false);
+                    }}
+                    variant="outline"
+                    className="border-amber-300 text-amber-800 hover:bg-amber-50 px-4 py-2 rounded-full transition-all duration-300 w-fit"
+                  >
+                    <LogOut className="w-4 h-4 mr-2" />
+                    Déconnexion
+                  </Button>
+                </div>
+              ) : (
+                <div className="pt-4 border-t border-amber-300">
+                  <Link to="/login" onClick={() => setIsMenuOpen(false)}>
+                    <Button 
+                      variant="outline"
+                      className="border-amber-300 text-amber-800 hover:bg-amber-50 px-6 py-2 rounded-full transition-all duration-300 w-fit"
+                    >
+                      <LogIn className="w-4 h-4 mr-2" />
+                      Connexion
+                    </Button>
+                  </Link>
+                </div>
+              )}
             </div>
           </nav>
         )}
