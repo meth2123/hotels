@@ -1,40 +1,73 @@
 import React from "react";
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { AuthProvider } from "./contexts/AuthContext";
 import { Toaster } from "./components/ui/toaster";
 
 // Components
 import Header from './components/Header';
-import Hero from './components/Hero';
-import Services from './components/Services';
-import Portfolio from './components/Portfolio';
-import Team from './components/Team';
-import Testimonials from './components/Testimonials';
 import Footer from './components/Footer';
+import ProtectedRoute from './components/ProtectedRoute';
 
-const Home = () => {
-  return (
-    <div className="min-h-screen">
-      <Header />
-      <Hero />
-      <Services />
-      <Portfolio />
-      <Team />
-      <Testimonials />
-      <Footer />
-    </div>
-  );
-};
+// Pages
+import Home from './pages/Home';
+import About from './pages/About';
+import Contact from './pages/Contact';
+import Login from './pages/Login';
+
+// Admin Components
+import AdminLayout from './components/admin/AdminLayout';
+import Dashboard from './pages/admin/Dashboard';
+
+// Layout Component for public pages
+const PublicLayout = ({ children }) => (
+  <>
+    <Header />
+    {children}
+    <Footer />
+  </>
+);
 
 function App() {
   return (
     <div className="App">
-      <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Home />} />
-        </Routes>
-      </BrowserRouter>
-      <Toaster />
+      <AuthProvider>
+        <BrowserRouter>
+          <Routes>
+            {/* Public Routes */}
+            <Route path="/" element={
+              <PublicLayout>
+                <Home />
+              </PublicLayout>
+            } />
+            
+            <Route path="/about" element={
+              <PublicLayout>
+                <About />
+              </PublicLayout>
+            } />
+            
+            <Route path="/contact" element={
+              <PublicLayout>
+                <Contact />
+              </PublicLayout>
+            } />
+
+            {/* Auth Routes */}
+            <Route path="/login" element={<Login />} />
+
+            {/* Admin Routes */}
+            <Route path="/admin" element={
+              <ProtectedRoute requireAdmin={true}>
+                <AdminLayout>
+                  <Dashboard />
+                </AdminLayout>
+              </ProtectedRoute>
+            } />
+          </Routes>
+        </BrowserRouter>
+        <Toaster />
+      </AuthProvider>
     </div>
   );
 }
