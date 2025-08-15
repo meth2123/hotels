@@ -193,6 +193,27 @@ async def login(user_credentials: UserLogin):
             detail="Login failed"
         )
 
+@api_router.get("/auth/me", response_model=UserResponse)
+async def get_current_user():
+    """Get current user profile"""
+    # For now, just return a simple response since we don't have JWT verification yet
+    # This is a simplified version for the demo
+    try:
+        admin_user = await db.users.find_one({"role": "admin"})
+        if admin_user:
+            return UserResponse(**admin_user)
+        else:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="User not found"
+            )
+    except Exception as e:
+        logging.error(f"Get profile error: {e}")
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Failed to get user profile"
+        )
+
 # Database initialization
 async def create_indexes():
     """Create database indexes for better performance"""
