@@ -10,8 +10,8 @@ import uuid
 from datetime import datetime
 
 # Import database and routes
-from .database import db, create_indexes, init_admin_user, client
-from .routes import auth, projects, testimonials, services, contact, admin
+from database import db, create_indexes, init_admin_user, client
+from routes import auth, projects, testimonials, services, contact, admin
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
