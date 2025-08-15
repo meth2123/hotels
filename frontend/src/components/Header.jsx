@@ -118,6 +118,37 @@ const Header = () => {
                 Devis Gratuit
               </Button>
             </Link>
+            
+            {/* Authentication Buttons */}
+            {isAuthenticated ? (
+              <div className="flex items-center space-x-4">
+                <Link 
+                  to="/admin"
+                  className="flex items-center space-x-2 text-amber-800 hover:text-amber-900 transition-colors duration-300"
+                >
+                  <User className="w-4 h-4" />
+                  <span>{user?.username || 'Admin'}</span>
+                </Link>
+                <Button 
+                  onClick={handleLogout}
+                  variant="outline"
+                  className="border-amber-300 text-amber-800 hover:bg-amber-50 px-4 py-2 rounded-full transition-all duration-300"
+                >
+                  <LogOut className="w-4 h-4 mr-2" />
+                  Déconnexion
+                </Button>
+              </div>
+            ) : (
+              <Link to="/login">
+                <Button 
+                  variant="outline"
+                  className="border-amber-300 text-amber-800 hover:bg-amber-50 px-6 py-2 rounded-full transition-all duration-300 transform hover:scale-105"
+                >
+                  <LogIn className="w-4 h-4 mr-2" />
+                  Connexion
+                </Button>
+              </Link>
+            )}
           </nav>
 
           {/* Mobile menu button */}
