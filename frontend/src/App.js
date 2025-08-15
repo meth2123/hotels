@@ -12,6 +12,9 @@ import ProtectedRoute from './components/ProtectedRoute';
 // Pages
 import Home from './pages/Home';
 import About from './pages/About';
+import Services from './pages/Services';
+import Portfolio from './pages/Portfolio';
+import Testimonials from './pages/Testimonials';
 import Contact from './pages/Contact';
 import Login from './pages/Login';
 
@@ -44,6 +47,24 @@ function App() {
             <Route path="/about" element={
               <PublicLayout>
                 <About />
+              </PublicLayout>
+            } />
+            
+            <Route path="/services" element={
+              <PublicLayout>
+                <Services />
+              </PublicLayout>
+            } />
+            
+            <Route path="/portfolio" element={
+              <PublicLayout>
+                <Portfolio />
+              </PublicLayout>
+            } />
+            
+            <Route path="/testimonials" element={
+              <PublicLayout>
+                <Testimonials />
               </PublicLayout>
             } />
             
