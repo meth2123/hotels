@@ -177,9 +177,9 @@ const Footer = () => {
             <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-6 text-amber-200 text-sm">
               <p>© 2024 CM Web Designer. Tous droits réservés.</p>
               <div className="flex space-x-4">
-                <a href="#" className="hover:text-white transition-colors">Mentions Légales</a>
-                <a href="#" className="hover:text-white transition-colors">Confidentialité</a>
-                <a href="#" className="hover:text-white transition-colors">CGV</a>
+                <a href="/mentions-legales" className="hover:text-white transition-colors">Mentions Légales</a>
+                <a href="/confidentialite" className="hover:text-white transition-colors">Confidentialité</a>
+                <a href="/cgv" className="hover:text-white transition-colors">CGV</a>
               </div>
             </div>
             
